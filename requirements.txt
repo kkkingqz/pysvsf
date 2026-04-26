@@ -1,0 +1,5 @@
+Django
+django-htmx
+htpy
+python-dotenv
+git+https://github.com/dakixr/htpy-uikit.git

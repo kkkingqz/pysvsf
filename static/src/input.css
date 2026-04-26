@@ -1,0 +1,318 @@
+@import "tailwindcss";
+/*
+    Tailwind v4 CSS-first source scanning.
+
+    Так как HTML-классы у нас лежат не в шаблонах,
+    а внутри Python-файлов htpy-компонентов,
+    обязательно указываем .py файлы.
+*/
+@source "../../sitebuilder/**/*.py";
+@source "../../apps/**/*.py";
+@source "../../templates/**/*.html";
+
+@plugin "daisyui";
+
+/*
+    DaisyUI themes.
+
+    Используем light/dark, потому что Theme.daisyui_theme
+    сейчас возвращает "light" или "dark".
+*/
+@plugin "daisyui/theme" {
+    name: "light";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+}
+
+@plugin "daisyui/theme" {
+    name: "dark";
+    default: false;
+    prefersdark: true;
+    color-scheme: dark;
+}
+
+/*
+    Safelist для классов, которые могут появляться динамически.
+
+    Например:
+    theme.get(f"button.{variant}")
+    или variant="primary"/"secondary"/"error"
+*/
+@source inline("btn");
+@source inline("btn-primary");
+@source inline("btn-secondary");
+@source inline("btn-success");
+@source inline("btn-warning");
+@source inline("btn-error");
+@source inline("btn-accent");
+@source inline("btn-outline");
+@source inline("btn-ghost");
+
+@source inline("alert");
+@source inline("alert-info");
+@source inline("alert-success");
+@source inline("alert-warning");
+@source inline("alert-error");
+
+@source inline("card");
+@source inline("card-compact");
+@source inline("navbar");
+@source inline("footer");
+
+@source inline("bg-base-100");
+@source inline("bg-base-200");
+@source inline("bg-base-300");
+@source inline("text-base-content");
+@source inline("border-base-300");
+
+@source inline("container");
+@source inline("mx-auto");
+@source inline("px-4");
+@source inline("py-6");
+@source inline("py-8");
+@source inline("py-12");
+@source inline("py-20");
+
+@source inline("space-y-2");
+@source inline("space-y-4");
+@source inline("space-y-6");
+@source inline("space-y-8");
+
+@source inline("text-sm");
+@source inline("text-base");
+@source inline("text-lg");
+@source inline("text-xl");
+@source inline("text-2xl");
+@source inline("text-3xl");
+@source inline("text-4xl");
+
+@source inline("font-semibold");
+@source inline("font-bold");
+@source inline("opacity-60");
+@source inline("opacity-70");
+@source inline("opacity-80");
+@source inline("opacity-90");
+
+@source inline("shadow");
+@source inline("shadow-sm");
+@source inline("shadow-xl");
+@source inline("border");
+@source inline("rounded");
+@source inline("rounded-lg");
+@source inline("rounded-xl");
+
+@source inline("grid");
+@source inline("grid-cols-1");
+@source inline("md:grid-cols-2");
+@source inline("md:grid-cols-3");
+@source inline("lg:grid-cols-4");
+@source inline("gap-6");
+
+@source inline("flex-1");
+@source inline("flex-none");
+
+@source inline("menu");
+@source inline("menu-horizontal");
+
+@source inline("px-1");
+@source inline("p-4");
+
+@source inline("card-body");
+@source inline("card-title");
+
+@source inline("badge");
+@source inline("badge-primary");
+@source inline("badge-secondary");
+@source inline("badge-accent");
+@source inline("badge-success");
+@source inline("badge-warning");
+@source inline("badge-error");
+@source inline("badge-outline");
+
+@source inline("footer-center");
+@source inline("mt-6");
+
+
+@source inline("inline-flex");
+@source inline("items-center");
+@source inline("justify-center");
+@source inline("gap-2");
+@source inline("whitespace-nowrap");
+@source inline("rounded-md");
+@source inline("text-sm");
+@source inline("font-medium");
+@source inline("transition-colors");
+
+@source inline("focus-visible:outline-none");
+@source inline("focus-visible:ring-2");
+@source inline("focus-visible:ring-ring");
+@source inline("focus-visible:ring-offset-2");
+
+@source inline("disabled:pointer-events-none");
+@source inline("disabled:opacity-50");
+
+@source inline("[&_svg]:pointer-events-none");
+@source inline("[&_svg]:size-4");
+@source inline("[&_svg]:shrink-0");
+
+@source inline("bg-primary");
+@source inline("text-primary-foreground");
+@source inline("hover:bg-primary/90");
+
+@source inline("bg-secondary");
+@source inline("text-secondary-foreground");
+@source inline("hover:bg-secondary/80");
+
+@source inline("bg-destructive");
+@source inline("text-destructive-foreground");
+@source inline("hover:bg-destructive/90");
+
+@source inline("border-input");
+@source inline("bg-background");
+@source inline("hover:bg-accent");
+@source inline("text-accent-foreground");
+@source inline("hover:text-accent-foreground");
+
+@source inline("text-primary");
+@source inline("underline-offset-4");
+@source inline("hover:underline");
+
+@source inline("h-8");
+@source inline("h-9");
+@source inline("h-10");
+@source inline("w-8");
+@source inline("w-9");
+@source inline("w-10");
+@source inline("px-3");
+@source inline("px-4");
+@source inline("px-8");
+@source inline("py-2");
+@source inline("text-xs");
+
+@source inline("animate-spin");
+@source inline("h-4");
+@source inline("w-4");
+
+@source inline("text-card-foreground");
+@source inline("border-destructive/50");
+@source inline("dark:border-destructive");
+@source inline("[&>svg]:size-4");
+@source inline("[&>svg]:translate-y-0.5");
+@source inline("[&>svg]:text-current");
+@source inline("[&>svg]:text-destructive");
+
+@source inline("col-start-2");
+@source inline("line-clamp-1");
+@source inline("min-h-4");
+@source inline("tracking-tight");
+@source inline("justify-items-start");
+@source inline("gap-1");
+@source inline("[&_p]:leading-relaxed");
+
+@source inline("rounded-xl");
+@source inline("bg-card");
+@source inline("text-card-foreground");
+@source inline("p-6");
+@source inline("@container/card-header");
+@source inline("auto-rows-min");
+@source inline("grid-rows-[auto_auto]");
+@source inline("items-start");
+@source inline("gap-1.5");
+@source inline("has-data-[slot=card-action]:grid-cols-[1fr_auto]");
+@source inline("leading-none");
+@source inline("flex-col");
+@source inline("pt-6");
+@source inline("pb-6");
+
+@source inline("sticky");
+@source inline("top-0");
+@source inline("z-50");
+@source inline("w-full");
+@source inline("border-b");
+@source inline("border-border/40");
+@source inline("bg-background/95");
+@source inline("backdrop-blur");
+@source inline("supports-[backdrop-filter]:bg-background/60");
+@source inline("h-14");
+@source inline("justify-between");
+@source inline("max-w-7xl");
+@source inline("sm:px-6");
+@source inline("lg:px-8");
+@source inline("text-muted-foreground");
+@source inline("hover:text-foreground");
+
+
+@source inline("bg-background");
+@source inline("text-foreground");
+
+@source inline("bg-card");
+@source inline("text-card-foreground");
+
+@source inline("bg-muted");
+@source inline("text-muted-foreground");
+
+@source inline("border-border");
+@source inline("border-border/40");
+
+@source inline("bg-primary");
+@source inline("text-primary-foreground");
+
+@source inline("bg-secondary");
+@source inline("text-secondary-foreground");
+
+@source inline("bg-accent");
+@source inline("text-accent-foreground");
+
+@source inline("bg-destructive");
+@source inline("text-destructive");
+@source inline("text-destructive-foreground");
+@source inline("border-destructive/50");
+
+@source inline("ring-ring");
+@source inline("focus-visible:ring-ring");
+
+@source inline("form-control");
+@source inline("label");
+@source inline("label-text");
+@source inline("cursor-pointer");
+@source inline("justify-start");
+
+@source inline("input");
+@source inline("input-bordered");
+@source inline("input-ghost");
+@source inline("input-primary");
+@source inline("input-error");
+
+@source inline("textarea");
+@source inline("textarea-bordered");
+@source inline("textarea-primary");
+@source inline("textarea-error");
+
+@source inline("select");
+@source inline("select-bordered");
+@source inline("select-primary");
+@source inline("select-error");
+
+@source inline("checkbox");
+@source inline("checkbox-primary");
+@source inline("checkbox-secondary");
+@source inline("checkbox-success");
+@source inline("checkbox-warning");
+@source inline("checkbox-error");
+
+@source inline("table");
+@source inline("table-zebra");
+@source inline("table-xs");
+
+@source inline("overflow-x-auto");
+
+@source inline("modal");
+@source inline("modal-box");
+@source inline("modal-toggle");
+@source inline("modal-action");
+@source inline("modal-backdrop");
+
+@source inline("mb-4");
+
+@source inline("htmx-indicator");
