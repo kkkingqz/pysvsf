@@ -19,8 +19,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-
+    path("_editor/", include("apps.editor.urls")),
     path("_web/", include("apps.web.urls")),
-
     path("", include("sitebuilder.integrations.django.urls")),
 ]

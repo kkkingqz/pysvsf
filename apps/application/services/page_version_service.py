@@ -25,6 +25,17 @@ class PageVersionService:
             published_at=page.published_at if status == SitePageVersion.STATUS_PUBLISHED else None,
         )
 
+    def invalidate_page_cache(self, page: SitePage):
+        tags = ["page", page.slug]
+
+        cache_tags = page.cache_config.get("tags", [])
+
+        for tag in cache_tags:
+            if tag not in tags:
+                tags.append(tag)
+
+        invalidate_tags(tags)
+
     def create_draft(
         self,
         page: SitePage,
@@ -77,7 +88,7 @@ class PageVersionService:
         version.published_at = now
         version.save()
 
-        invalidate_tags(["page", page.slug])
+        self.invalidate_page_cache(page)
 
         return page
 

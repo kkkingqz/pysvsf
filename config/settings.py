@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "django_htmx",
     "sitebuilder.apps.SiteBuilderConfig",
     "apps.content.apps.ContentConfig",
+    "apps.editor.apps.EditorConfig",
     "apps.web.apps.WebConfig",
 ]
 
@@ -167,6 +168,8 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 #My
+X_FRAME_OPTIONS = "SAMEORIGIN"
+
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]

@@ -316,3 +316,32 @@
 @source inline("mb-4");
 
 @source inline("htmx-indicator");
+
+@source inline("xl:grid-cols-12");
+@source inline("xl:col-span-3");
+@source inline("xl:col-span-4");
+@source inline("xl:col-span-5");
+@source inline("font-mono");
+@source inline("btn-xs");
+@source inline("link");
+@source inline("link-hover");
+@source inline("textarea");
+@source inline("textarea-bordered");
+
+@source inline("sticky");
+@source inline("top-0");
+@source inline("top-20");
+@source inline("z-50");
+@source inline("items-start");
+@source inline("break-all");
+
+@source inline("xl:sticky");
+@source inline("xl:top-20");
+@source inline("items-start");
+@source inline("break-all");
+@source inline("min-h-screen");
+@source inline("z-50");
+@source inline("top-0");
+
+@source inline("hidden");
+@source inline("bg-primary/10");
